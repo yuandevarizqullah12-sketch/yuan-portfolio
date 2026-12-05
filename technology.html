@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology — Yuan</title>
+  <meta name="description" content="Development, experimentation, and progress — the technology journal of Yuan."
+        data-i18n-attr="content:meta.desc.technology">
+  <meta name="theme-color" content="#101112">
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        d.setAttribute('data-theme', localStorage.getItem('yuan-theme') === 'light' ? 'light' : 'dark');
+        d.setAttribute('lang', localStorage.getItem('yuan-lang') === 'id' ? 'id' : 'en');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="technology">
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="index.html" data-i18n-attr="aria-label:nav.brand">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span class="brand-name">Yuan</span>
+      </a>
+
+      <div class="header-end">
+        <nav class="nav" id="primary-nav" data-i18n-attr="aria-label:nav.primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a class="nav-link" href="photography.html" data-i18n="nav.photography">Photography</a></li>
+            <li><a class="nav-link" href="technology.html" aria-current="page" data-i18n="nav.technology">Technology</a></li>
+          </ul>
+          <button class="icon-button nav-settings" id="settings-toggle" type="button"
+                  aria-haspopup="dialog" aria-controls="settings-drawer" aria-expanded="false"
+                  data-i18n-attr="aria-label:nav.settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="nav-settings-label" data-i18n="nav.settings">Settings</span>
+          </button>
+        </nav>
+
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button"
+                aria-expanded="false" aria-controls="primary-nav"
+                data-i18n-attr="aria-label:nav.menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="settings-overlay" aria-hidden="true"></div>
+  <aside class="drawer" id="settings-drawer" role="dialog" aria-modal="true"
+         aria-labelledby="settings-title" aria-hidden="true" inert>
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="settings-title" data-i18n="settings.title">Settings</h2>
+      <button class="icon-button" id="settings-close" type="button"
+              data-i18n-attr="aria-label:settings.close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <section class="drawer-group">
+        <h3 class="drawer-group-title" id="settings-appearance" data-i18n="settings.appearance">Appearance</h3>
+        <div class="segmented" role="group" aria-labelledby="settings-appearance">
+          <button type="button" data-theme-option="dark" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span data-i18n="settings.dark">Dark</span>
+          </button>
+          <button type="button" data-theme-option="light" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <span data-i18n="settings.light">Light</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="drawer-group">
+        <h3 class="drawer-group-title" id="settings-language" data-i18n="settings.language">Language</h3>
+        <div class="segmented" role="group" aria-labelledby="settings-language">
+          <button type="button" data-lang-option="id" aria-pressed="false" lang="id">Bahasa Indonesia</button>
+          <button type="button" data-lang-option="en" aria-pressed="true" lang="en">English</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="page-header container">
+      <p class="eyebrow" data-i18n="technology.eyebrow">Journal</p>
+      <h1 class="page-title" data-i18n="technology.title">Technology</h1>
+      <p class="page-subtitle" data-i18n="technology.subtitle">
+        Development, experimentation, and progress.
+      </p>
+    </header>
+
+    <section class="section section--bordered">
+      <div class="container journal">
+        <div class="journal-head">
+          <p class="eyebrow" data-i18n="technology.historyEyebrow">Development history</p>
+          <h2 class="section-title" data-i18n="technology.historyTitle">How it started</h2>
+        </div>
+        <div class="journal-body">
+          <p data-i18n="technology.h1">
+            I started my website development journey in late 2025, while I was taking my final semester
+            exams. My first project was Passgen, a simple project designed to generate random passwords.
+          </p>
+          <p data-i18n="technology.h2">
+            At that time, AI technologies such as ChatGPT helped me throughout the development process.
+            I initially used Firebase Hosting. Over time, I moved to Vercel for deployment and GitHub
+            for repository management and version control.
+          </p>
+          <p data-i18n="technology.h3">
+            My use of AI assistants also evolved, from ChatGPT to DeepSeek, and now Claude helps me with
+            website development.
+          </p>
+          <p data-i18n="technology.h4">
+            One of my latest projects is Forgotten Worlds, an exploration of human-made objects left
+            behind during lunar and Martian exploration.
+          </p>
+          <p class="journal-note" data-i18n="technology.h5">Every process brings its own progress.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="technology.stackEyebrow">Stack</p>
+          <h2 class="section-title" data-i18n="technology.stackTitle">Tools &amp; Technologies</h2>
+        </div>
+
+        <div class="stack-group">
+          <h3 class="stack-group-title" data-i18n="technology.groupDev">Development</h3>
+          <ul class="stack-grid">
+            <li class="stack-item">
+              <span class="stack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-html5"/></svg>
+              </span>
+              <span class="stack-name">HTML5</span>
+            </li>
+            <li class="stack-item">
+              <span class="stack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-css3"/></svg>
+              </span>
+              <span class="stack-name">CSS3</span>
+            </li>
+            <li class="stack-item">
+              <span class="stack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-js"/></svg>
+              </span>
+              <span class="stack-name">JavaScript</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stack-group">
+          <h3 class="stack-group-title" data-i18n="technology.groupDeploy">Deployment &amp; repository</h3>
+          <ul class="stack-grid">
+            <li class="stack-item">
+              <span class="stack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-vercel"/></svg>
+              </span>
+              <span class="stack-name">Vercel</span>
+            </li>
+            <li class="stack-item">
+              <span class="stack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-github"/></svg>
+              </span>
+              <span class="stack-name">GitHub</span>
+            </li>
+            <li class="stack-item">
+              <span class="stack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-firebase"/></svg>
+              </span>
+              <span class="stack-name">Firebase</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="technology.aiEyebrow">AI assistants</p>
+          <h2 class="section-title" data-i18n="technology.aiTitle">AI assistant progression</h2>
+        </div>
+
+        <ol class="ai-flow">
+          <li class="ai-step">
+            <span class="ai-icon ai-icon--openai" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-openai"/></svg>
+            </span>
+            <span class="ai-meta">
+              <span class="ai-name">ChatGPT</span>
+              <span class="ai-vendor">OpenAI</span>
+            </span>
+          </li>
+          <li class="ai-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </li>
+          <li class="ai-step">
+            <span class="ai-icon ai-icon--deepseek" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-deepseek"/></svg>
+            </span>
+            <span class="ai-meta">
+              <span class="ai-name">DeepSeek</span>
+              <span class="ai-vendor">DeepSeek</span>
+            </span>
+          </li>
+          <li class="ai-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </li>
+          <li class="ai-step">
+            <span class="ai-icon ai-icon--claude" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-claude"/></svg>
+            </span>
+            <span class="ai-meta">
+              <span class="ai-name">Claude</span>
+              <span class="ai-vendor">Anthropic</span>
+            </span>
+          </li>
+        </ol>
+
+        <p class="ai-note" data-i18n="technology.aiNote">
+          These are the AI assistants that helped along the way — from ChatGPT, to DeepSeek, and now Claude.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="technology.projectsEyebrow">Selected work</p>
+          <h2 class="section-title" data-i18n="technology.projectsTitle">Projects</h2>
+        </div>
+
+        <div class="project-list">
+          <!-- 01 — Passgen
+               Uses assets/images/passgen.jpeg (exact filename from brief).
+               The Visit Website link is HARDCODED with no placeholder attributes
+               so no client-side guard can block it. Repository link removed. -->
+          <article class="project">
+            <div class="project-media">
+              <img class="project-image"
+                   src="assets/images/passgen.jpeg"
+                   alt="Passgen — website screenshot"
+                   width="1280" height="800"
+                   loading="lazy" decoding="async">
+              <div class="project-image-fallback" aria-hidden="true">
+                <span class="pp-number">01</span>
+                <span class="pp-name">Passgen</span>
+                <span class="pp-note" data-i18n="projects.screenshotPending">Screenshot pending</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-index">01</p>
+              <h3 class="project-name">Passgen</h3>
+              <p class="project-desc" data-i18n="projects.p1.desc">
+                A simple application designed to generate random passwords.
+              </p>
+              <div class="project-links">
+                <a class="link-arrow"
+                   href="https://passgen-ebfa2.web.app/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-i18n="projects.visit">Visit website</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 — Yosemite Info
+               Uses assets/images/yosemite.jpeg (exact filename from brief). -->
+          <article class="project">
+            <div class="project-media">
+              <img class="project-image"
+                   src="assets/images/yosemite.jpeg"
+                   alt="Yosemite Info — website screenshot"
+                   width="1280" height="800"
+                   loading="lazy" decoding="async">
+              <div class="project-image-fallback" aria-hidden="true">
+                <span class="pp-number">02</span>
+                <span class="pp-name">Yosemite Info</span>
+                <span class="pp-note" data-i18n="projects.screenshotPending">Screenshot pending</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-index">02</p>
+              <h3 class="project-name">Yosemite Info</h3>
+              <p class="project-desc" data-i18n="projects.p2.desc">
+                A website project about Yosemite.
+              </p>
+              <div class="project-links">
+                <a class="link-arrow" href="#" data-placeholder="yosemite-website"
+                   aria-disabled="true" data-project-link="yosemiteWebsite"
+                   data-i18n="projects.visit">Visit website</a>
+                <a class="link-arrow" href="#" data-placeholder="yosemite-repo"
+                   aria-disabled="true" data-project-link="yosemiteRepo"
+                   data-i18n="projects.repo">GitHub repository</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 — Forgotten Worlds
+               Uses assets/images/forgottenworlds.jpeg (no hyphen — exact filename). -->
+          <article class="project">
+            <div class="project-media">
+              <img class="project-image"
+                   src="assets/images/forgottenworlds.jpeg"
+                   alt="Forgotten Worlds — website screenshot"
+                   width="1280" height="800"
+                   loading="lazy" decoding="async">
+              <div class="project-image-fallback" aria-hidden="true">
+                <span class="pp-number">03</span>
+                <span class="pp-name">Forgotten Worlds</span>
+                <span class="pp-note" data-i18n="projects.screenshotPending">Screenshot pending</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-index">03</p>
+              <h3 class="project-name">Forgotten Worlds</h3>
+              <p class="project-desc" data-i18n="projects.p3.desc">
+                An exploration of human-made objects and equipment left behind during lunar and Martian
+                exploration.
+              </p>
+              <p class="project-context" data-i18n="projects.p3.context">
+                Connected to the NASA Space Apps Challenge concept “Abandoned but not Forgotten.”
+              </p>
+              <div class="project-links">
+                <a class="link-arrow" href="#" data-placeholder="forgotten-worlds-website"
+                   aria-disabled="true" data-project-link="forgottenWorldsWebsite"
+                   data-i18n="projects.visit">Visit website</a>
+                <a class="link-arrow" href="#" data-placeholder="forgotten-worlds-repo"
+                   aria-disabled="true" data-project-link="forgottenWorldsRepo"
+                   data-i18n="projects.repo">GitHub repository</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Yuan</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Moments, from my perspective.</p>
+      </div>
+
+      <ul class="social-list">
+        <li>
+          <a class="social-link" href="https://www.instagram.com/yuan_sf24983" aria-disabled="false"
+             target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:footer.instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.tiktok.com/@1like_space" aria-disabled="false"
+             target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:footer.tiktok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-tiktok"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://x.com/Yuan58871045326" aria-disabled="false"
+             target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:footer.x">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-x"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.youtube.com/@Yuan-m2r" aria-disabled="false"
+             target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:footer.youtube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><use href="#icon-youtube"/></svg>
+          </a>
+        </li>
+      </ul>
+
+      <p class="footer-copy">© 2026 Yuan</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="icon-html5" viewBox="0 0 24 24">
+      <path fill="#E34F26" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+    </symbol>
+    <symbol id="icon-css3" viewBox="0 0 24 24">
+      <path fill="#1572B6" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/>
+    </symbol>
+    <symbol id="icon-js" viewBox="0 0 24 24">
+      <path fill="#F7DF1E" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
+    </symbol>
+    <symbol id="icon-vercel" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M24 22.525H0l12-21.05 12 21.05z"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </symbol>
+    <symbol id="icon-firebase" viewBox="0 0 24 24">
+      <path fill="#FFCA28" d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z"/>
+    </symbol>
+    <symbol id="icon-openai" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+    </symbol>
+    <symbol id="icon-deepseek" viewBox="0 0 24 24">
+      <path fill="#4D6BFE" d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.151.263-.077.289-.518.058-1.033-.13-1.585-.352-.79-.334-1.557-.892-2.334-1.592-.809-.728-1.294-1.477-1.612-2.023-.312-.535-.479-.797-.539-1.031-.027-.113.033-.24.155-.291.166-.069.365-.005.539.094.518.297.985.469 1.529.597.395.093.79.076 1.196.012.539-.085.995-.305 1.472-.493.835-.331 1.588-.45 2.195-.356.395.061.735.254.985.494.541.518.647 1.196.66 1.821.021.951-.262 1.846-.888 2.629-.09.113-.11.176.065.29.146.093.262.17.376.28.135.132.265.259.352.43.087.17.042.305-.093.42a3.775 3.775 0 01-1.009.574z"/>
+    </symbol>
+    <symbol id="icon-claude" viewBox="0 0 24 24">
+      <path fill="#D97757" d="M17.3041 3.541h-3.6718l6.696 16.918H24zM6.7121 3.541 0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L6.7121 3.541zm-.0558 10.5167 2.1385-5.5538 2.1384 5.5538z"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+    </symbol>
+    <symbol id="icon-tiktok" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+    </symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </symbol>
+  </svg>
+
+  <script src="js/language.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
